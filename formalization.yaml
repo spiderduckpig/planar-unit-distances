@@ -1,0 +1,64 @@
+version: v0.4
+project:
+  name: A planar unit-distance exponent of 1.04482417
+  description: >-
+    For finite sets of distinct points in the Euclidean plane, count unordered
+    pairs at distance one. We construct a sequence of sets whose sizes n tend to
+    infinity and whose counts divided by n raised to 104482417/100000000
+    tend to infinity. This gives a lower bound of 1.04482417 for the limsup of
+    log u(n) / log n, where u(n) denotes the maximum count at size n.
+    The construction uses selective ramification in a tower over an octic
+    number field. The statement has no extra hypotheses and concerns a
+    sequence of sizes only.
+  authors: [spiderduckpig]
+  responsible_maintainers: [spiderduckpig]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [52C10, 11R37]
+sources:
+  - title: An Exponent of 1.043 for the Unit Distance Problem
+    authors: [Eric Naslund]
+    id: https://hexagonmath.org/2610.00016v2
+    type: paper
+    relationship: adapts
+    note: >-
+      We extend the number-field tower approach. The field, local groups,
+      analytic bounds and exponent in the present construction differ from
+      the earlier conditional Lean statement.
+  - title: Constructions and explicit power savings for point–unit-circle incidences
+    authors: [Yuda Chen, Yifei Wang]
+    id: https://hexagonmath.org/2611.00452v1
+    type: paper
+    relationship: adapts
+    note: >-
+      The geometric transfer and comparison benchmark use the sequence
+      formulation in Theorem 1.2 and Corollary 1.5. The new exponent is a
+      conclusion of this development.
+  - title: Critical-line result for Dedekind zeta functions
+    id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean
+    type: other
+    relationship: adapts
+    note: >-
+      The imported Lean proof is ported to the pinned toolchain. Its use is
+      explained in the README and its original revision is in the notice.
+related_formalizations:
+  - id: PALOMAR-2026-10-01-000018
+    relationship: builds-on
+    note: >-
+      Naslund's version 2 formalizes a conditional statement at 1.04315.
+      This submission contains an independent endpoint and reuses the
+      formalized infrastructure. It is a separate submission.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6, GPT-6.3 Astra]
+      tool_setup: >-
+        Human–AI collaboration between spiderduckpig and OpenAI Codex on the
+        construction, parameter search, Lean proofs, certificates and checks.
+review:
+  status: self-assessed
+  notes: >-
+    spiderduckpig reviewed the proof. The source proof also passed local
+    Lean checks and an axiom audit.
